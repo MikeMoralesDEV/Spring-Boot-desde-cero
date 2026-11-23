@@ -1,16 +1,16 @@
 # P3 — Spring Data JPA
 
-Aplicación web de servidor (Spring MVC + Thymeleaf) que muestra el inventario completo de una tienda y permite registrar nuevos videojuegos. Los datos se guardan en MariaDB y permanecen después de cerrar y volver a iniciar la aplicación. El proyecto sirve para estudiar Spring Data JPA, junto con las capas de servicio y MVC que coordinan el flujo.
+Aplicación web de servidor (Spring MVC + Thymeleaf) que muestra el inventario completo de una tienda y permite registrar nuevos videojuegos. Los datos se guardan en MariaDB o MySQL y permanecen después de cerrar y volver a iniciar la aplicación. El proyecto sirve para estudiar Spring Data JPA, junto con las capas de servicio y MVC que coordinan el flujo.
 
 El proyecto sirve para observar el recorrido de una petición a través del modelo, el repositorio, el servicio, el controlador y la vista. Las capas nuevas de persistencia están comentadas ampliamente en el código.
 
 ## Requisitos
 
 - Java 23.
-- MariaDB Server en ejecución.
+- MariaDB Server o MySQL Server en ejecución.
 - Una base de datos vacía llamada `tienda_videojuegos`.
 
-Crear la base de datos en MariaDB antes de iniciar Spring Boot:
+Crear la base de datos en el servidor elegido antes de iniciar Spring Boot:
 
 ```sql
 CREATE DATABASE tienda_videojuegos
@@ -33,7 +33,7 @@ $env:DB_USERNAME = "p3_app"
 $env:DB_PASSWORD = "elige-una-clave-local"
 ```
 
-Las variables opcionales `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` sobrescriben los valores por defecto de `src/main/resources/application.properties`. No guardes contraseñas reales en ese archivo ni en Git.
+Las variables opcionales `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` sobrescriben los valores por defecto de `src/main/resources/application.properties`. Para MariaDB usa una URL `jdbc:mariadb://localhost:3306/tienda_videojuegos`; para MySQL, `jdbc:mysql://localhost:3306/tienda_videojuegos`. Ajusta el puerto, nombre de base, usuario y contraseña a la configuración local. El proyecto incluye ambos drivers JDBC y la URL selecciona el motor correspondiente. No guardes contraseñas reales en ese archivo ni en Git.
 
 ## Ejecutar
 

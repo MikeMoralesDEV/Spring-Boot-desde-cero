@@ -1,0 +1,4 @@
+com\example\pruebas\modelo\Libro.class
+com\example\pruebas\servicio\LibroServicio.class
+com\example\pruebas\PruebasPersistenciaApplication.class
+com\example\pruebas\repositorio\LibroRepositorio.class

@@ -12,7 +12,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.example.p3inventariovideojuegos.modelo.Videojuego;
 import com.example.p3inventariovideojuegos.servicio.VideojuegoServicio;
 import com.example.p3inventariovideojuegos.dto.NuevoVideojuegoFormulario;
-import com.example.p3inventariovideojuegos.web.dto.NuevoVideojuegoFormulario;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.verify;
@@ -63,7 +62,7 @@ class VideojuegoControladorTests {
 						.param("precio", "29.90")
 						.param("stock", "4"))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(view().name("redirect:/"));
+				.andExpect(view().name("redirect:/?registrado=true"));
 
 		verify(videojuegoServicio).registrar(
 				"The Example Quest",

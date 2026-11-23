@@ -44,4 +44,6 @@ public class Videojuego {
 
 	@Column(name = "stock", nullable = false)
 	private Integer stock;
+
+
 }

@@ -32,4 +32,34 @@ Desde esta carpeta, inicia la aplicación con:
 .\mvnw.cmd spring-boot:run
 ```
 
-Al iniciar, revisa los registros de Hibernate para observar la conexión y la creación de la tabla. La aplicación termina de arrancar y se queda activa; no ofrece páginas web ni incluye pruebas automatizadas.
+Al iniciar, revisa los registros de Hibernate para observar la conexión y la creación de la tabla. La aplicación termina por sí sola después de arrancar; no ofrece páginas web ni incluye pruebas automatizadas.
+
+## Abrir la base de datos visualmente
+
+La aplicación guarda H2 en `data/p2-primer-modelo.mv.db`. Arráncala al menos una vez para que Hibernate cree el esquema. Como no tiene servidor web ni procesos que la mantengan activa, termina por sí sola después del arranque; cuando el comando haya finalizado, ya puedes abrir el archivo desde una herramienta externa. No hace falta detenerla manualmente.
+
+### IntelliJ IDEA
+
+1. Abre la ventana **Database** (`View > Tool Windows > Database`).
+2. Pulsa **+ > Data Source > H2**. Si IntelliJ solicita el controlador, acepta descargarlo.
+3. Selecciona el modo **Embedded** y configura:
+   - **File:** la ruta absoluta a `02-persistencia/p2-PrimerModelo/data/p2-primer-modelo` (sin `.mv.db`).
+   - **User:** `sa`.
+   - **Password:** vacío.
+4. Pulsa **Test Connection** y luego **OK**. Expande la conexión y el esquema `PUBLIC` para consultar la tabla `recursos`.
+
+También se puede usar directamente la URL JDBC, sustituyendo la ruta por la ubicación absoluta del proyecto:
+
+```text
+jdbc:h2:file:D:/ruta/al/proyecto/02-persistencia/p2-PrimerModelo/data/p2-primer-modelo
+```
+
+### H2 Console
+
+Si tienes disponible la herramienta **H2 Console**, selecciona el controlador **Generic H2 (Embedded)** y completa:
+
+- **JDBC URL:** `jdbc:h2:file:D:/ruta/al/proyecto/02-persistencia/p2-PrimerModelo/data/p2-primer-modelo`
+- **User Name:** `sa`
+- **Password:** déjala vacía.
+
+Pulsa **Connect** para explorar las tablas del esquema `PUBLIC`. Usa barras `/` en la URL de JDBC, también en Windows.

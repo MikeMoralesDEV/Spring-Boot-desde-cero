@@ -9,7 +9,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.p3inventariovideojuegos.modelo.Videojuego;
 import com.example.p3inventariovideojuegos.servicio.VideojuegoServicio;
@@ -41,8 +41,13 @@ public class VideojuegoControlador {
 	 * El formulario vacío permite añadir un juego en la misma página.
 	 */
 	@GetMapping("/")
-	public String mostrarInventario(Model model) {
+	public String mostrarInventario(
+			@RequestParam(name = "registrado", defaultValue = "false") boolean registrado,
+			Model model) {
 		prepararPagina(model, new NuevoVideojuegoFormulario());
+		if (registrado) {
+			model.addAttribute("mensajeExito", "Juego añadido al inventario. ¡Que empiece la partida!");
+		}
 		return "inventario";
 	}
 
@@ -54,8 +59,7 @@ public class VideojuegoControlador {
 	public String registrarVideojuego(
 			@Valid @ModelAttribute("nuevoVideojuego") NuevoVideojuegoFormulario formulario,
 			BindingResult resultado,
-			Model model,
-			RedirectAttributes redirectAttributes) {
+			Model model) {
 		if (resultado.hasErrors()) {
 			// Al volver a pintar la página hay que cargar otra vez todos los datos
 			// que necesita la vista; no basta con conservar solo los campos del formulario.
@@ -70,10 +74,9 @@ public class VideojuegoControlador {
 				formulario.getPrecio(),
 				formulario.getStock());
 
-		// POST/Redirect/GET evita repetir el alta si se actualiza la página de respuesta.
-		redirectAttributes.addFlashAttribute(
-				"mensajeExito", "Juego añadido al inventario. ¡Que empiece la partida!");
-		return "redirect:/";
+		// POST/Redirect/GET evita repetir el alta; el aviso viaja en la URL,
+		// sin necesitar una sesión HTTP para un mensaje de una sola página.
+		return "redirect:/?registrado=true";
 	}
 
 	/**

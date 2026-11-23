@@ -7,11 +7,9 @@ Esta fase parte de lo que ya se ha trabajado en `01-no-persistencia-ssr` y de lo
 1. **Introducción al ORM y al mapeo objeto-relacional** — conceptos, vocabulario y papel de JPA, Hibernate y Spring Data JPA. Material: [P1 ORM](p1-orm/01-introduccion-orm.md).
 2. **Primer modelo sencillo, sin relaciones** — mapear una clase propia con Hibernate ORM y crear el esquema al iniciar. Sin servidor web, repositorios, servicios ni formularios. Ejemplo: [P2 Primer modelo](p2-PrimerModelo/README.md). Práctica: [U4P2](practicas/U4P2/README.md).
 3. **Primera aplicación de persistencia** — conectar Spring Boot a MariaDB e integrar modelo, repositorio, servicio, controlador y vista en un caso completo, sin relaciones entre entidades. Material: [DriversBD](p3-SpringDataJPA/DriversBD.md). Proyecto: [Spring Data JPA](p3-SpringDataJPA/README.md).
-4. **Operaciones de persistencia y consultas iniciales** — repositorios, operaciones básicas y formas de expresar consultas. Se estudian juntas para que las consultas se entiendan en el contexto de la recuperación y modificación de datos.
-5. **Integración web, validación y reglas de la aplicación** — conectar operaciones reales con las vistas y formularios que hagan falta; separar los datos de entrada de las entidades y situar las validaciones y reglas en la capa apropiada.
-6. **Segundo modelo: relaciones y estructuras más complejas** — después de conocer el mapeo básico y las consultas iniciales, ampliar el modelo con relaciones entre entidades.
-7. **Transacciones** — límites de una unidad de trabajo y consistencia. Contenido avanzado, a desarrollar cuando la base de persistencia esté asentada.
-8. **Ampliaciones** — pruebas de persistencia, rendimiento y diagnóstico, y evolución/migración del esquema. Se tratarán como prácticas o extensiones diferenciadas, no como requisitos de entrada.
+4. **Relaciones entre entidades** — ampliar el mapeo ORM con relaciones uno-a-muchos, uno-a-uno, muchos-a-muchos y entidades intermedias. Ejemplo: [P4 Relaciones](p4-Relaciones/README.md).
+5. **CRUD completo y consultas** — completar la modificación y eliminación de datos, ampliar consultas y aplicar transacciones en operaciones reales.
+6. **Ampliaciones** — pruebas de persistencia, rendimiento y diagnóstico. Guías: [Pruebas con JUnit y JPA](p99-Ampliacion/Pruebas/README.md) y [Rendimiento y diagnóstico](p99-Ampliacion/Rendimiento-y-Diagnostico/README.md). El material sobre evolución del esquema está en [04-produccion](../04-produccion/Evolucion-esquema.md).
 
 El orden es una propuesta de organización, no un enunciado cerrado. En especial, “modelo” puede referirse al modelo del dominio, a una entidad persistente, al DTO de entrada o al `Model` MVC: las guías distinguen estos términos para evitar que se mezclen.
 
@@ -20,9 +18,12 @@ El orden es una propuesta de organización, no un enunciado cerrado. En especial
 - `p1-orm`: guías de estudio para el alumnado; la presentación se añadirá aparte.
 - `p2-PrimerModelo`: aplicación Spring Boot mínima con una entidad Hibernate y creación automática del esquema en H2 local. No incluye capa web ni operaciones de datos.
 - `practicas/U4P2`: práctica en dos apartados para generar el esquema desde un modelo formal y mapear entidades a partir de SQL.
-- `p3-SpringDataJPA`: material inicial sobre los drivers de bases de datos y aplicación completa para consultar y dar de alta videojuegos con MariaDB.
+- `p3-SpringDataJPA`: material inicial sobre los drivers de bases de datos y aplicación completa para consultar y dar de alta videojuegos con MariaDB o MySQL.
 - `practicas/U4P3`: práctica individual para diseñar un modelo propio y crear una aplicación web persistente. Enunciado: [U4P3](practicas/U4P3/README.md).
+- `p4-Relaciones`: ejemplo comentado de relaciones ORM con un refugio de animales y generación del esquema en H2, sin web ni operaciones de datos.
+- `p99-Ampliacion/Pruebas`: guía paso a paso y proyecto de ejemplo para distinguir pruebas unitarias con Mockito de pruebas de persistencia con JUnit, Spring Data JPA y H2.
+- `p99-Ampliacion/Rendimiento-y-Diagnostico`: guía conceptual para observar consultas, detectar problemas habituales y evaluar posibles mejoras antes de aplicarlas.
 
-MariaDB será el motor de referencia a partir de P3. MySQL y PostgreSQL se podrán comparar más adelante, cuando el flujo completo de persistencia ya sea conocido.
+MariaDB es el motor de referencia de las explicaciones, pero P3 también puede ejecutarse con MySQL cambiando la URL y usando el driver JDBC correspondiente.
 
 La configuración de Hibernate y los modos de gestión del esquema se introducen antes de P3; la guía correspondiente está en `p1-orm/02-configuracion-hibernate.md`.
