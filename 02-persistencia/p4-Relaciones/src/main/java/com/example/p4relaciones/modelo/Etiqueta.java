@@ -34,6 +34,7 @@ public class Etiqueta {
 	@Column(nullable = false, unique = true, length = 40)
 	private String nombre;
 
+	// Relación muchos-a-muchos con Animal. Etiqueta es el lado inverso de la relación, por eso mappedBy apunta al atributo "etiquetas" de Animal.
 	@ManyToMany(mappedBy = "etiquetas")
 	private Set<Animal> animales = new HashSet<>();
 }

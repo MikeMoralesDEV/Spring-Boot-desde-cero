@@ -47,11 +47,13 @@ public class SolicitudAdopcion {
 	@Column(nullable = false, length = 20)
 	private EstadoSolicitud estado;
 
+	// Relación muchos-a-uno con Adoptante. SolicitudAdopcion es el propietario de la relación, por eso se define la columna de unión.
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "adoptante_id", nullable = false)
-	private Adoptante adoptante;
+	private Adoptante adoptante; // Clave foránea que apunta a la tabla adoptante
 
+	// Relación muchos-a-uno con Animal. SolicitudAdopcion es el propietario de la relación, por eso se define la columna de unión.
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "animal_id", nullable = false)
-	private Animal animal;
+	private Animal animal; // Clave foránea que apunta a la tabla animal
 }

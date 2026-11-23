@@ -40,7 +40,8 @@ public class ExpedienteVeterinario {
 	@Column(nullable = false)
 	private boolean necesidadesEspeciales;
 
+	// Relación uno-a-uno con Animal. ExpedienteVeterinario es el propietario de la relación, por eso se define la columna de unión.
 	@OneToOne(optional = false)
 	@JoinColumn(name = "animal_id", nullable = false, unique = true)
-	private Animal animal;
+	private Animal animal; // Clave foránea que apunta a la tabla animal
 }

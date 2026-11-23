@@ -40,6 +40,7 @@ public class Adoptante {
 	@Column(length = 30)
 	private String telefono;
 
+	// Relación uno-a-muchos con SolicitudAdopcion. Adoptante es el lado inverso de la relación, por eso mappedBy apunta al atributo "adoptante" de SolicitudAdopcion.
 	@OneToMany(mappedBy = "adoptante")
 	private Set<SolicitudAdopcion> solicitudes = new HashSet<>();
 }

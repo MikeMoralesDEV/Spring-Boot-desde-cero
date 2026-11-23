@@ -52,21 +52,25 @@ public class Animal {
 	@Column(nullable = false, length = 30)
 	private EstadoAdopcion estadoAdopcion;
 
+	// Relación muchos-a-uno con Especie. Animal es el propietario de la relación, por eso se define la columna de unión.
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "especie_id", nullable = false)
-	private Especie especie;
+	private Especie especie; // Clave foránea que apunta a la tabla especie
 
+	// Relación uno-a-uno con ExpedienteVeterinario. Animal es el lado inverso de la relación, por eso mappedBy apunta al atributo "animal" de ExpedienteVeterinario.
 	@OneToOne(mappedBy = "animal")
 	private ExpedienteVeterinario expedienteVeterinario;
 
+	// Relación uno-a-muchos con SolicitudAdopcion. Animal es el lado inverso de la relación, por eso mappedBy apunta al atributo "animal" de SolicitudAdopcion.
 	@OneToMany(mappedBy = "animal")
 	private Set<SolicitudAdopcion> solicitudesAdopcion = new HashSet<>();
 
+	// Relación muchos-a-muchos con Etiqueta. Animal es el propietario de la relación, por eso se define la tabla de unión y las columnas de unión.
 	@ManyToMany
 	@JoinTable(
 		name = "animal_etiqueta",
 		joinColumns = @JoinColumn(name = "animal_id"),
 		inverseJoinColumns = @JoinColumn(name = "etiqueta_id")
 	)
-	private Set<Etiqueta> etiquetas = new HashSet<>();
+	private Set<Etiqueta> etiquetas = new HashSet<>(); // Tabla resultante de la relación muchos-a-muchos entre Animal y Etiqueta
 }

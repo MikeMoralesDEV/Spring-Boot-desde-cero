@@ -37,6 +37,7 @@ public class Especie {
 	@Column(length = 300)
 	private String descripcion;
 
+	// Relación uno-a-muchos con Animal. Especie es el lado inverso de la relación, por eso mappedBy apunta al atributo "especie" de Animal.
 	@OneToMany(mappedBy = "especie")
 	private Set<Animal> animales = new HashSet<>();
 }
