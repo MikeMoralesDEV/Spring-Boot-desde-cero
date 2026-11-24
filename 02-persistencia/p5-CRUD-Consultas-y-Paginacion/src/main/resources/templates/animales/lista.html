@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- Listado principal con búsqueda combinada, ordenación por columnas y paginación. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Animales del refugio')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera('animales')}"></header>
+
+<main class="container">
+	<section class="page-head">
+		<div>
+			<p class="kicker">CRUD RELACIONAL · PAGINACIÓN Y FILTROS</p>
+			<h1>Animales acogidos</h1>
+			<p class="subtitle">
+				Listado paginado con <code>Page&lt;AnimalListadoDto&gt;</code>, búsqueda por texto y filtro por especie.
+			</p>
+		</div>
+		<a class="btn btn-primary" th:href="@{/animales/nuevo}">+ Registrar animal</a>
+	</section>
+
+	<div class="alert alert-success" role="status" th:if="${mensajeExito}" th:text="${mensajeExito}">
+		Operación realizada.
+	</div>
+
+	<!--
+		Formulario GET para filtrar: al usar method="get", los criterios viajan en la URL
+		(?texto=...&especieId=...&size=...), de modo que la búsqueda es enlazable y al
+		cambiar de página podemos reenviar los mismos parámetros en cada enlace.
+		No incluimos input para "page", así cada nuevo filtro vuelve automáticamente a la página 0.
+	-->
+	<form class="filter-bar" th:action="@{/animales}" method="get">
+		<input type="hidden" name="sort" th:value="${sortParam}">
+
+		<div class="filter-field filter-grow">
+			<label for="texto">Buscar por nombre</label>
+			<input id="texto" type="text" name="texto" th:value="${texto}"
+			       placeholder="Ej. Luna, Simba, Kiwi...">
+		</div>
+
+		<div class="filter-field">
+			<label for="especieId">Especie</label>
+			<select id="especieId" name="especieId">
+				<option value="">Todas las especies</option>
+				<option th:each="esp : ${especies}"
+				        th:value="${esp.id}"
+				        th:text="${esp.nombre}"
+				        th:selected="${especieId != null and especieId == esp.id}">
+					Especie
+				</option>
+			</select>
+		</div>
+
+		<div class="filter-field filter-size">
+			<label for="size">Por página</label>
+			<select id="size" name="size">
+				<option value="5" th:selected="${pagina.size == 5}">5</option>
+				<option value="8" th:selected="${pagina.size == 8}">8</option>
+				<option value="12" th:selected="${pagina.size == 12}">12</option>
+			</select>
+		</div>
+
+		<div class="filter-actions">
+			<button class="btn btn-secondary" type="submit">Filtrar</button>
+			<a class="btn btn-ghost" th:href="@{/animales}">Limpiar</a>
+		</div>
+	</form>
+
+	<section class="card">
+		<div class="table-meta">
+			<span>
+				Mostrando <strong th:text="${pagina.numberOfElements}">0</strong> de
+				<strong th:text="${pagina.totalElements}">0</strong> resultados
+			</span>
+			<span th:if="${pagina.totalPages > 0}">
+				Página <strong th:text="${pagina.number + 1}">1</strong> de
+				<strong th:text="${pagina.totalPages}">1</strong>
+			</span>
+		</div>
+
+		<div class="empty-state" th:if="${pagina.empty}">
+			<h3>No hay animales que coincidan con la búsqueda.</h3>
+			<p>Prueba a limpiar los filtros o registra un nuevo animal en el refugio.</p>
+		</div>
+
+		<div class="table-wrap" th:unless="${pagina.empty}">
+			<table class="data-table">
+				<thead>
+				<tr>
+					<!--
+						Cada cabecera conserva los filtros (texto, especieId, size) y alterna
+						el sentido de ordenación (asc/desc) si ya está ordenado por esa columna.
+					-->
+					<th>
+						<a class="sort-link"
+						   th:href="@{/animales(page=0, size=${pagina.size}, sort=${'nombre,' + (sortProp == 'nombre' and sortDir == 'asc' ? 'desc' : 'asc')}, texto=${texto}, especieId=${especieId})}">
+							Nombre
+							<span th:if="${sortProp == 'nombre'}" th:text="${sortDir == 'asc' ? '↑' : '↓'}">↑</span>
+						</a>
+					</th>
+					<th>
+						<a class="sort-link"
+						   th:href="@{/animales(page=0, size=${pagina.size}, sort=${'especie.nombre,' + (sortProp == 'especie.nombre' and sortDir == 'asc' ? 'desc' : 'asc')}, texto=${texto}, especieId=${especieId})}">
+							Especie
+							<span th:if="${sortProp == 'especie.nombre'}" th:text="${sortDir == 'asc' ? '↑' : '↓'}">↑</span>
+						</a>
+					</th>
+					<th>Sexo</th>
+					<th>
+						<a class="sort-link"
+						   th:href="@{/animales(page=0, size=${pagina.size}, sort=${'fechaNacimientoAproximada,' + (sortProp == 'fechaNacimientoAproximada' and sortDir == 'asc' ? 'desc' : 'asc')}, texto=${texto}, especieId=${especieId})}">
+							Fecha nac. aprox.
+							<span th:if="${sortProp == 'fechaNacimientoAproximada'}" th:text="${sortDir == 'asc' ? '↑' : '↓'}">↑</span>
+						</a>
+					</th>
+					<th>
+						<a class="sort-link"
+						   th:href="@{/animales(page=0, size=${pagina.size}, sort=${'estadoAdopcion,' + (sortProp == 'estadoAdopcion' and sortDir == 'asc' ? 'desc' : 'asc')}, texto=${texto}, especieId=${especieId})}">
+							Estado
+							<span th:if="${sortProp == 'estadoAdopcion'}" th:text="${sortDir == 'asc' ? '↑' : '↓'}">↑</span>
+						</a>
+					</th>
+					<th class="col-actions">Acciones</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr th:each="animal : ${pagina.content}">
+					<td><strong th:text="${animal.nombre}">Luna</strong></td>
+					<td th:text="${animal.especieNombre}">Perro</td>
+					<td th:text="${animal.sexo.etiqueta}">Hembra</td>
+					<td th:text="${animal.fechaNacimientoAproximada != null ? #temporals.format(animal.fechaNacimientoAproximada, 'dd/MM/yyyy') : 'Sin fecha'}">
+						14/03/2022
+					</td>
+					<td>
+						<span class="badge"
+						      th:classappend="' badge-' + ${#strings.toLowerCase(animal.estadoAdopcion.name())}"
+						      th:text="${animal.estadoAdopcion.etiqueta}">
+							Disponible
+						</span>
+					</td>
+					<td class="col-actions">
+						<div class="row-actions">
+							<a class="btn btn-small btn-secondary"
+							   th:href="@{/animales/{id}/editar(id=${animal.id})}">Editar</a>
+							<form th:action="@{/animales/{id}/eliminar(id=${animal.id})}" method="post"
+							      onsubmit="return confirm('¿Seguro que quieres eliminar este registro?');">
+								<button class="btn btn-small btn-danger" type="submit">Eliminar</button>
+							</form>
+						</div>
+					</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- Controles de paginación: todos conservan texto, especieId, size y sortParam. -->
+		<nav class="pagination" aria-label="Paginación de animales" th:if="${pagina.totalPages > 1}">
+			<a class="page-link"
+			   th:classappend="${pagina.first} ? ' disabled'"
+			   th:href="${pagina.first} ? '#' : @{/animales(page=${pagina.number - 1}, size=${pagina.size}, sort=${sortParam}, texto=${texto}, especieId=${especieId})}">
+				← Anterior
+			</a>
+
+			<div class="page-numbers">
+				<a class="page-link"
+				   th:each="num : ${#numbers.sequence(0, pagina.totalPages - 1)}"
+				   th:text="${num + 1}"
+				   th:classappend="${num == pagina.number} ? ' active'"
+				   th:href="@{/animales(page=${num}, size=${pagina.size}, sort=${sortParam}, texto=${texto}, especieId=${especieId})}">
+					1
+				</a>
+			</div>
+
+			<a class="page-link"
+			   th:classappend="${pagina.last} ? ' disabled'"
+			   th:href="${pagina.last} ? '#' : @{/animales(page=${pagina.number + 1}, size=${pagina.size}, sort=${sortParam}, texto=${texto}, especieId=${especieId})}">
+				Siguiente →
+			</a>
+		</nav>
+	</section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

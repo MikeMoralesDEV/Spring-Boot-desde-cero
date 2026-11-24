@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Formulario compartido para dar de alta y editar un animal con su relación @ManyToOne a Especie. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${modoEdicion} ? 'Editar animal' : 'Nuevo animal')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera(${modoEdicion} ? 'animales' : 'nuevo')}"></header>
+
+<main class="container container-narrow">
+	<section class="page-head">
+		<div>
+			<p class="kicker" th:text="${modoEdicion} ? 'ACTUALIZAR REGISTRO' : 'ALTA RELACIONAL'">ALTA RELACIONAL</p>
+			<h1 th:text="${modoEdicion} ? 'Editar animal' : 'Registrar nuevo animal'">Registrar nuevo animal</h1>
+			<p class="subtitle">
+				El desplegable de especie carga entidades padre desde la base de datos y envía solo <code>especieId</code>.
+			</p>
+		</div>
+		<a class="btn btn-ghost" th:href="@{/animales}">← Volver al listado</a>
+	</section>
+
+	<section class="card form-card">
+		<form th:action="${modoEdicion} ? @{/animales/{id}/editar(id=${animalId})} : @{/animales}"
+		      th:object="${animalFormulario}"
+		      method="post"
+		      novalidate>
+
+			<div class="alert alert-error" role="alert" th:if="${#fields.hasErrors('*')}">
+				<strong>Revisa los errores del formulario antes de continuar:</strong>
+				<ul>
+					<li th:each="err : ${#fields.errors('*')}" th:text="${err}">Error de validación</li>
+				</ul>
+			</div>
+
+			<div class="form-grid">
+				<div class="field field-wide">
+					<label for="nombre">Nombre <span>*</span></label>
+					<input id="nombre" type="text" th:field="*{nombre}" maxlength="80"
+					       placeholder="Ej. Luna" required th:errorclass="invalid">
+					<p class="field-error" th:errors="*{nombre}"></p>
+				</div>
+
+				<div class="field">
+					<label for="especieId">Especie <span>*</span></label>
+					<select id="especieId" th:field="*{especieId}" required th:errorclass="invalid">
+						<option value="">Selecciona una especie</option>
+						<option th:each="esp : ${especies}"
+						        th:value="${esp.id}"
+						        th:text="${esp.nombre}">
+							Perro
+						</option>
+					</select>
+					<p class="field-error" th:errors="*{especieId}"></p>
+				</div>
+
+				<div class="field">
+					<label for="fechaNacimientoAproximada">Fecha de nacimiento aproximada</label>
+					<input id="fechaNacimientoAproximada" type="date"
+					       th:field="*{fechaNacimientoAproximada}" th:errorclass="invalid">
+					<p class="field-error" th:errors="*{fechaNacimientoAproximada}"></p>
+				</div>
+
+				<div class="field">
+					<label for="sexo">Sexo <span>*</span></label>
+					<select id="sexo" th:field="*{sexo}" required th:errorclass="invalid">
+						<option value="">Selecciona un sexo</option>
+						<option th:each="sx : ${sexos}"
+						        th:value="${sx}"
+						        th:text="${sx.etiqueta}">
+							Hembra
+						</option>
+					</select>
+					<p class="field-error" th:errors="*{sexo}"></p>
+				</div>
+
+				<div class="field">
+					<label for="estadoAdopcion">Estado de adopción <span>*</span></label>
+					<select id="estadoAdopcion" th:field="*{estadoAdopcion}" required th:errorclass="invalid">
+						<option th:each="est : ${estados}"
+						        th:value="${est}"
+						        th:text="${est.etiqueta}">
+							Disponible
+						</option>
+					</select>
+					<p class="field-error" th:errors="*{estadoAdopcion}"></p>
+				</div>
+			</div>
+
+			<div class="form-footer">
+				<a class="btn btn-ghost" th:href="@{/animales}">Cancelar</a>
+				<button class="btn btn-primary" type="submit"
+				        th:text="${modoEdicion} ? 'Guardar cambios' : 'Registrar animal'">
+					Registrar animal
+				</button>
+			</div>
+		</form>
+	</section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

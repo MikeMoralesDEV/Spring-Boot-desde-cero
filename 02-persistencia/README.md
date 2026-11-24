@@ -8,7 +8,7 @@ Esta fase parte de lo que ya se ha trabajado en `01-no-persistencia-ssr` y de lo
 2. **Primer modelo sencillo, sin relaciones** — mapear una clase propia con Hibernate ORM y crear el esquema al iniciar. Sin servidor web, repositorios, servicios ni formularios. Ejemplo: [P2 Primer modelo](p2-PrimerModelo/README.md). Práctica: [U4P2](practicas/U4P2/README.md).
 3. **Primera aplicación de persistencia** — conectar Spring Boot a MariaDB e integrar modelo, repositorio, servicio, controlador y vista en un caso completo, sin relaciones entre entidades. Material: [DriversBD](p3-SpringDataJPA/DriversBD.md). Proyecto: [Spring Data JPA](p3-SpringDataJPA/README.md).
 4. **Relaciones entre entidades** — ampliar el mapeo ORM con relaciones uno-a-muchos, uno-a-uno, muchos-a-muchos y entidades intermedias. Ejemplo: [P4 Relaciones](p4-Relaciones/README.md).
-5. **CRUD completo y consultas** — completar la modificación y eliminación de datos, ampliar consultas y aplicar transacciones en operaciones reales.
+5. **CRUD completo y consultas** — completar el alta, edición y borrado relacional, añadir búsqueda combinada, paginación y ordenación con `Pageable`, proyección a DTO y manejo global de excepciones. Proyecto: [P5 CRUD, Consultas y Paginación](p5-CRUD-Consultas-y-Paginacion/README.md).
 6. **Ampliaciones** — pruebas de persistencia, rendimiento y diagnóstico. Guías: [Pruebas con JUnit y JPA](p99-Ampliacion/Pruebas/README.md) y [Rendimiento y diagnóstico](p99-Ampliacion/Rendimiento-y-Diagnostico/README.md). El material sobre evolución del esquema está en [04-produccion](../04-produccion/Evolucion-esquema.md).
 
 El orden es una propuesta de organización, no un enunciado cerrado. En especial, “modelo” puede referirse al modelo del dominio, a una entidad persistente, al DTO de entrada o al `Model` MVC: las guías distinguen estos términos para evitar que se mezclen.
@@ -20,7 +20,9 @@ El orden es una propuesta de organización, no un enunciado cerrado. En especial
 - `practicas/U4P2`: práctica en dos apartados para generar el esquema desde un modelo formal y mapear entidades a partir de SQL.
 - `p3-SpringDataJPA`: material inicial sobre los drivers de bases de datos y aplicación completa para consultar y dar de alta videojuegos con MariaDB o MySQL.
 - `practicas/U4P3`: práctica individual para diseñar un modelo propio y crear una aplicación web persistente. Enunciado: [U4P3](practicas/U4P3/README.md).
+- `practicas/EntregaProyectoPersistencia.md`: proyecto integrador de fin de fase 2 (tema libre o módulo del proyecto intermodular) con ≥ 3 entidades, ≥ 2 tipos de relación, CRUD completo, filtros, paginación, manejo global de errores y rúbrica completa de RA5 y RA6. Enunciado: [Entrega Proyecto Persistencia](practicas/EntregaProyectoPersistencia.md).
 - `p4-Relaciones`: ejemplo comentado de relaciones ORM con un refugio de animales y generación del esquema en H2, sin web ni operaciones de datos.
+- `p5-CRUD-Consultas-y-Paginacion`: aplicación web completa (Spring MVC + Thymeleaf + MariaDB/MySQL) sobre el refugio de animales con CRUD relacional, filtros combinados, paginación (`Pageable`/`Page<T>`), proyección DTO y manejo global de excepciones (`@ControllerAdvice`).
 - `p99-Ampliacion/Pruebas`: guía paso a paso y proyecto de ejemplo para distinguir pruebas unitarias con Mockito de pruebas de persistencia con JUnit, Spring Data JPA y H2.
 - `p99-Ampliacion/Rendimiento-y-Diagnostico`: guía conceptual para observar consultas, detectar problemas habituales y evaluar posibles mejoras antes de aplicarlas.
 

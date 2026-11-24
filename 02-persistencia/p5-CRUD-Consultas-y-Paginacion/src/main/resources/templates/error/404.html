@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Vista de error HTTP 404 devuelta por ManejadorGlobalExcepciones (@ControllerAdvice). -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recurso no encontrado')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera('animales')}"></header>
+
+<main class="container container-narrow">
+	<section class="card error-card">
+		<p class="kicker">ERROR HTTP 404 · NOT FOUND</p>
+		<h1>El registro solicitado no existe</h1>
+		<p class="error-message" th:text="${mensaje}">
+			No se encontró el recurso solicitado.
+		</p>
+		<p class="error-hint">
+			Esta vista ha sido devuelta de forma centralizada por <code>ManejadorGlobalExcepciones</code>
+			al capturar <code>RecursoNoEncontradoException</code>.
+		</p>
+		<div class="form-footer">
+			<a class="btn btn-primary" th:href="@{/animales}">Volver al listado de animales</a>
+			<a class="btn btn-ghost" th:href="@{/especies}">Ir a especies</a>
+		</div>
+	</section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

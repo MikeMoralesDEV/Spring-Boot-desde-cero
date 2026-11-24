@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Vista de especies: permite dar de alta nuevas categorías y comprobar la integridad referencial al borrar. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Especies del refugio')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera('especies')}"></header>
+
+<main class="container">
+	<section class="page-head">
+		<div>
+			<p class="kicker">ENTIDAD PADRE · INTEGRIDAD REFERENCIAL</p>
+			<h1>Gestión de especies</h1>
+			<p class="subtitle">
+				Si intentas eliminar una especie con animales asignados, la base de datos lanzará
+				<code>DataIntegrityViolationException</code> y el <code>@ControllerAdvice</code> mostrará el error 409.
+			</p>
+		</div>
+		<a class="btn btn-ghost" th:href="@{/animales}">← Volver a animales</a>
+	</section>
+
+	<div class="alert alert-success" role="status" th:if="${mensajeExito}" th:text="${mensajeExito}">
+		Operación realizada.
+	</div>
+
+	<div class="split-layout">
+		<section class="card">
+			<h2>Especies registradas</h2>
+			<div class="table-wrap">
+				<table class="data-table">
+					<thead>
+					<tr>
+						<th>Especie</th>
+						<th>Descripción</th>
+						<th>Animales</th>
+						<th class="col-actions">Acciones</th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr th:each="esp : ${especies}">
+						<td><strong th:text="${esp.nombre}">Perro</strong></td>
+						<td th:text="${esp.descripcion != null ? esp.descripcion : 'Sin descripción'}">Descripción</td>
+						<td>
+							<span class="badge badge-neutral" th:text="${esp.totalAnimales} + ' animales'">0 animales</span>
+						</td>
+						<td class="col-actions">
+							<form th:action="@{/especies/{id}/eliminar(id=${esp.id})}" method="post">
+								<button class="btn btn-small btn-danger" type="submit">Eliminar</button>
+							</form>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card form-card">
+			<h2>Añadir especie</h2>
+			<form th:action="@{/especies}" th:object="${especieFormulario}" method="post" novalidate>
+				<div class="field">
+					<label for="nombreEspecie">Nombre <span>*</span></label>
+					<input id="nombreEspecie" type="text" th:field="*{nombre}" maxlength="60"
+					       placeholder="Ej. Hurón" required th:errorclass="invalid">
+					<p class="field-error" th:errors="*{nombre}"></p>
+				</div>
+
+				<div class="field">
+					<label for="descripcionEspecie">Descripción</label>
+					<textarea id="descripcionEspecie" rows="3" th:field="*{descripcion}" maxlength="300"
+					          placeholder="Notas breves sobre la especie..." th:errorclass="invalid"></textarea>
+					<p class="field-error" th:errors="*{descripcion}"></p>
+				</div>
+
+				<div class="form-footer">
+					<button class="btn btn-primary" type="submit">Crear especie</button>
+				</div>
+			</form>
+		</section>
+	</div>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

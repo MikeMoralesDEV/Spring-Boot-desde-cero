@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Fragmentos comunes reutilizados por todas las vistas de P5. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${titulo} + ' — Refugio P5'">Refugio P5</title>
+	<link rel="stylesheet" th:href="@{/css/refugio.css}">
+</head>
+<body>
+<header class="topbar" th:fragment="cabecera(paginaActiva)">
+	<div class="topbar-inner">
+		<a class="brand" th:href="@{/animales}">
+			<span class="brand-badge" aria-hidden="true">R5</span>
+			<span>
+				<strong>Refugio de Animales</strong>
+				<small>P5 · CRUD, Consultas y Paginación</small>
+			</span>
+		</a>
+		<nav class="nav" aria-label="Navegación principal">
+			<a th:href="@{/animales}"
+			   th:classappend="${paginaActiva == 'animales'} ? ' active'">Animales</a>
+			<a th:href="@{/animales/nuevo}"
+			   th:classappend="${paginaActiva == 'nuevo'} ? ' active'">Nuevo animal</a>
+			<a th:href="@{/especies}"
+			   th:classappend="${paginaActiva == 'especies'} ? ' active'">Especies</a>
+		</nav>
+	</div>
+</header>
+
+<footer class="footer" th:fragment="pie">
+	<div class="footer-inner">
+		<span>Spring Boot · Spring Data JPA · Thymeleaf · MariaDB/MySQL</span>
+		<span><code>open-in-view=false</code> · Proyección DTO + Paginación</span>
+	</div>
+</footer>
+</body>
+</html>

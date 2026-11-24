@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Vista de error HTTP 409 devuelta por @ControllerAdvice ante DataIntegrityViolationException. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Conflicto de integridad')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera('especies')}"></header>
+
+<main class="container container-narrow">
+	<section class="card error-card">
+		<p class="kicker">ERROR HTTP 409 · DATA INTEGRITY VIOLATION</p>
+		<h1>Operación bloqueada por integridad referencial</h1>
+		<p class="error-message" th:text="${mensaje}">
+			No se puede eliminar el registro porque tiene otros registros asociados.
+		</p>
+		<details class="tech-details" th:if="${detalleTecnico}">
+			<summary>Ver detalle SQL capturado por Spring</summary>
+			<pre th:text="${detalleTecnico}">Foreign key constraint fails</pre>
+		</details>
+		<p class="error-hint">
+			Antes de eliminar una especie, reasigna o elimina primero los animales que pertenecen a ella.
+		</p>
+		<div class="form-footer">
+			<a class="btn btn-primary" th:href="@{/especies}">Volver a especies</a>
+			<a class="btn btn-ghost" th:href="@{/animales}">Ver animales</a>
+		</div>
+	</section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
