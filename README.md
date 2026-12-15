@@ -8,7 +8,7 @@ Repositorio de prácticas progresivas con Spring Boot, Spring MVC y Thymeleaf, o
 |---|---|---|
 | `01-no-persistencia-ssr` | P1–P6: aplicaciones didácticas con datos en memoria y renderizado del lado del servidor (SSR). | Disponible |
 | `02-persistencia` | ORM, relaciones entre entidades y aplicaciones con persistencia. | Disponible |
-| `03-login-y-sesiones` | Prácticas para autenticación, login y gestión de sesiones. | Preparada para próximas prácticas |
+| `03-login-y-sesiones` | Autenticación, login y gestión de sesiones. | P0 y P1 disponibles; P2–P3 pendientes |
 | `04-produccion` | Evolución del esquema y puesta en producción de aplicaciones Spring Boot. | Material teórico |
 
 Los enunciados y criterios de entrega de P2–P6 están en `01-no-persistencia-ssr`.
@@ -26,4 +26,4 @@ Para ejecutar las pruebas de esa práctica, desde su directorio:
 .\mvnw.cmd test
 ```
 
-Las prácticas de la fase 2 se mantienen como proyectos independientes dentro de `02-persistencia`. La fase 3 queda reservada para más adelante.
+Las prácticas de las fases 2 y 3 se mantienen como proyectos independientes. La fase 3 comienza con [P0: Login básico](03-login-y-sesiones/p0-login-basico/README.md).

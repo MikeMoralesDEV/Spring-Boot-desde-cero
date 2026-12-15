@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<title>Inicio — P1 Usuarios persistidos</title>
+</head>
+<body>
+	<header class="barra">
+		<a class="marca" th:href="@{/}"><span class="marca-icono">S</span> Spring Security <span class="marca-fase">P1</span></a>
+		<a class="enlace-secundario" th:href="@{/login}">Iniciar sesión <span aria-hidden="true">↗</span></a>
+	</header>
+	<main class="contenedor">
+		<section class="hero">
+			<div class="hero-contenido">
+				<p class="sobrelinea"><span class="punto"></span> TU IDENTIDAD, AHORA PERSISTENTE</p>
+				<h1>Tu cuenta te<br><span>acompaña.</span></h1>
+				<p class="descripcion">Inicia sesión con un usuario guardado en la base de datos. Spring Security recuperará tu nombre y te dará la bienvenida.</p>
+				<a class="boton boton-principal" th:href="@{/privado}">Entrar en mi espacio <span aria-hidden="true">→</span></a>
+				<div class="nota"><span class="nota-icono">i</span> Tu cuenta permanece guardada aunque la aplicación se reinicie.</div>
+			</div>
+			<div class="hero-ilustracion" aria-hidden="true">
+				<div class="orbe orbe-grande"></div>
+				<div class="tarjeta-perfil">
+					<div class="avatar">A</div>
+					<div class="perfil-linea perfil-nombre"></div>
+					<div class="perfil-linea perfil-usuario"></div>
+					<div class="perfil-sello"><span>✓</span> Cuenta verificada</div>
+					<div class="perfil-hash"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b>BCrypt</b></div>
+				</div>
+				<span class="destello destello-uno">✳</span>
+				<span class="destello destello-dos">✦</span>
+			</div>
+		</section>
+		<section class="pasos">
+			<div><span class="paso-numero">01</span><strong>Usuario en la base de datos</strong><p>Spring Data JPA busca la cuenta por su nombre de usuario.</p></div>
+			<div><span class="paso-numero">02</span><strong>Contraseña protegida</strong><p>Comprobamos el hash BCrypt, nunca guardamos el texto original.</p></div>
+			<div><span class="paso-numero">03</span><strong>Un saludo personal</strong><p>El principal autenticado aporta tu nombre a la página.</p></div>
+		</section>
+	</main>
+	<footer class="pie">Una práctica para aprender, paso a paso. <span>Spring Boot · P1</span></footer>
+</body>
+</html>

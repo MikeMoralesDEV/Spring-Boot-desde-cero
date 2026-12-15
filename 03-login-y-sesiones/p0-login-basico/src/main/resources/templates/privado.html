@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<title>Zona privada — P0 Login</title>
+</head>
+<body>
+	<header class="barra">
+		<a class="marca" th:href="@{/}"><span class="marca-icono">S</span> Spring Security <span class="marca-fase">P0</span></a>
+		<form th:action="@{/logout}" method="post"><button class="boton-salir" type="submit">Cerrar sesión <span aria-hidden="true">↗</span></button></form>
+	</header>
+	<main class="contenedor contenedor-privado">
+		<section class="bienvenida">
+			<div class="bienvenida-icono" aria-hidden="true">✓</div>
+			<p class="sobrelinea">SESIÓN ACTIVA</p>
+			<h1>¡Lo has conseguido!</h1>
+			<p class="descripcion">Has iniciado sesión correctamente. Spring Security reconoce tu sesión y te permite ver esta página protegida.</p>
+			<div class="sesion-info"><span class="punto"></span> Autenticación guardada en la sesión HTTP</div>
+			<form th:action="@{/logout}" method="post"><button class="boton boton-principal" type="submit">Cerrar sesión <span aria-hidden="true">→</span></button></form>
+		</section>
+	</main>
+	<footer class="pie">Una práctica para aprender, paso a paso. <span>Spring Boot · P0</span></footer>
+</body>
+</html>

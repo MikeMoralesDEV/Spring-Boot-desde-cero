@@ -1,5 +1,12 @@
 # Fase 3: Login y sesiones
 
-Esta fase queda reservada para las prácticas de autenticación, login y gestión de sesiones. Se añadirá cada ejercicio como una aplicación Spring Boot independiente, con sus propias fuentes, pruebas y documentación.
+Prácticas independientes para aprender autenticación y gestión de sesiones en aplicaciones Spring Boot.
 
-Todavía no hay proyectos en esta fase.
+## Prácticas
+
+- **[P0: Login básico](p0-login-basico/README.md)** — formulario de login, usuario en memoria, contraseñas con BCrypt y sesión HTTP gestionada por Spring Security.
+- **[P1: Usuarios persistidos](p1-usuarios-persistidos/README.md)** — usuarios en MariaDB/MySQL, contraseña BCrypt y saludo personalizado después del login.
+
+P2–P3 se definirán más adelante. API REST y JWT se reservan para el tema posterior.
+
+P0 no usa base de datos, roles ni JWT: su objetivo es entender el flujo básico de autenticación antes de ampliarlo en P1.

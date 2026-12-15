@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<title>Inicio — P0 Login</title>
+</head>
+<body>
+	<header class="barra">
+		<a class="marca" th:href="@{/}"><span class="marca-icono">S</span> Spring Security <span class="marca-fase">P0</span></a>
+		<a class="enlace-secundario" th:href="@{/login}">Iniciar sesión <span aria-hidden="true">↗</span></a>
+	</header>
+	<main class="contenedor">
+		<section class="hero">
+			<div class="hero-contenido">
+				<p class="sobrelinea"><span class="punto"></span> TU PRIMER LOGIN SEGURO</p>
+				<h1>Una puerta sencilla.<br><span>Un buen comienzo.</span></h1>
+				<p class="descripcion">Explora cómo Spring Security protege una página y recuerda que has iniciado sesión.</p>
+				<a class="boton boton-principal" th:href="@{/privado}">Probar la zona privada <span aria-hidden="true">→</span></a>
+				<div class="nota"><span class="nota-icono">i</span> Esta página es pública. La zona privada necesita iniciar sesión.</div>
+			</div>
+			<div class="hero-ilustracion" aria-hidden="true">
+				<div class="orbe orbe-grande"></div>
+				<div class="orbe orbe-pequeno"></div>
+				<div class="tarjeta-escudo">
+					<div class="escudo"><span>✓</span></div>
+					<strong>Acceso protegido</strong>
+					<span class="estado"><span class="punto"></span> Seguridad activa</span>
+					<div class="linea-decorativa"></div>
+				</div>
+				<span class="destello destello-uno">✳</span>
+				<span class="destello destello-dos">✦</span>
+			</div>
+		</section>
+		<section class="pasos">
+			<div><span class="paso-numero">01</span><strong>Identifícate</strong><p>Introduce el usuario de demostración.</p></div>
+			<div><span class="paso-numero">02</span><strong>Spring Security comprueba</strong><p>La contraseña se verifica con BCrypt.</p></div>
+			<div><span class="paso-numero">03</span><strong>Continúa tu sesión</strong><p>Visita la zona protegida y cierra sesión.</p></div>
+		</section>
+	</main>
+	<footer class="pie">Una práctica para aprender, paso a paso. <span>Spring Boot · P0</span></footer>
+</body>
+</html>
