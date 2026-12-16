@@ -8,7 +8,7 @@ Repositorio de prácticas progresivas con Spring Boot, Spring MVC y Thymeleaf, o
 |---|---|---|
 | `01-no-persistencia-ssr` | P1–P6: aplicaciones didácticas con datos en memoria y renderizado del lado del servidor (SSR). | Disponible |
 | `02-persistencia` | ORM, relaciones entre entidades y aplicaciones con persistencia. | Disponible |
-| `03-login-y-sesiones` | Autenticación, login y gestión de sesiones. | P0 y P1 disponibles; P2–P3 pendientes |
+| `03-login-y-sesiones` | Autenticación, login y gestión de sesiones. | P0–P2 disponibles; P3 pendiente |
 | `04-produccion` | Evolución del esquema y puesta en producción de aplicaciones Spring Boot. | Material teórico |
 
 Los enunciados y criterios de entrega de P2–P6 están en `01-no-persistencia-ssr`.

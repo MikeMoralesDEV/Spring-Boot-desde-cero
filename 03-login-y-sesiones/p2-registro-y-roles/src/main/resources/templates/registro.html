@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}"><title>Registro — P2</title>
+</head>
+<body>
+<header th:replace="~{fragments/navegacion :: barra}"></header>
+<main class="contenedor contenedor-login">
+	<section class="login-panel">
+		<p class="sobrelinea">CREA TU CUENTA</p>
+		<h1>Regístrate.</h1>
+		<p class="descripcion">Las cuentas creadas mediante este formulario tienen el rol de trabajador.</p>
+		<!-- th:object enlaza el DTO que prepara el controlador; th:field enlaza cada
+		     propiedad. th:action incluye el token CSRF en este POST.
+		     novalidate permite observar los errores que comprueba el servidor. -->
+		<form class="formulario" method="post" th:action="@{/registro}" th:object="${registro}" novalidate>
+			<div class="campo">
+				<label for="nombreUsuario">Nombre de usuario</label>
+				<div class="entrada"><input th:field="*{nombreUsuario}" maxlength="50" autocomplete="username"></div>
+				<!-- BindingResult conserva los errores de cada propiedad; #fields los
+				     consulta y th:errors los muestra junto al campo correspondiente. -->
+				<p class="error-campo" th:if="${#fields.hasErrors('nombreUsuario')}" th:errors="*{nombreUsuario}"></p>
+			</div>
+			<div class="campo">
+				<label for="nombreVisible">Nombre visible</label>
+				<div class="entrada"><input th:field="*{nombreVisible}" maxlength="80" autocomplete="name"></div>
+				<p class="error-campo" th:if="${#fields.hasErrors('nombreVisible')}" th:errors="*{nombreVisible}"></p>
+			</div>
+			<div class="campo">
+				<label for="contrasena">Contraseña</label>
+				<div class="entrada"><input type="password" th:field="*{contrasena}" autocomplete="new-password"></div>
+				<p class="error-campo" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></p>
+			</div>
+			<!-- No hay selector de rol: el servicio asigna TRABAJADOR en el servidor. -->
+			<button class="boton boton-principal boton-ancho" type="submit">Crear cuenta</button>
+		</form>
+	</section>
+</main>
+<footer class="pie">Una práctica para aprender, paso a paso. <span>Spring Boot · P2</span></footer>
+</body>
+</html>

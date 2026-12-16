@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<!-- Este fragmento se comparte entre las páginas mediante th:replace. -->
+<header class="barra" th:fragment="barra">
+	<a class="marca" th:href="@{/}"><span class="marca-icono">S</span> Spring Security <span class="marca-fase">P2</span></a>
+	<nav class="navegacion" aria-label="Navegación principal">
+		<a class="enlace-secundario" th:href="@{/}">Inicio</a>
+		<!-- El dialecto sec: decide qué HTML se genera para la autenticación actual.
+		     Anónimo significa que todavía no ha iniciado sesión; autenticado, que sí. -->
+		<a class="enlace-secundario" sec:authorize="isAnonymous()" th:href="@{/registro}">Registro</a>
+		<a class="enlace-secundario" sec:authorize="isAnonymous()" th:href="@{/login}">Iniciar sesión</a>
+		<a class="enlace-secundario" sec:authorize="isAuthenticated()" th:href="@{/privado}">Mi espacio</a>
+		<!-- Solo el encargado ve este botón. Ocultarlo NO protege la URL: la regla
+		     hasRole("ENCARGADO") de SecurityFilterChain comprueba cada petición. -->
+		<a class="boton boton-encargado" sec:authorize="hasRole('ENCARGADO')" th:href="@{/encargado}">Zona del encargado</a>
+		<!-- th:action incorpora el campo CSRF al formulario POST de cierre de sesión. -->
+		<form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post"><button class="boton-salir" type="submit">Cerrar sesión</button></form>
+	</nav>
+</header>
+</body>
+</html>

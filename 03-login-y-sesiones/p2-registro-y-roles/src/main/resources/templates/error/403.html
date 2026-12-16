@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}"><title>Acceso denegado — P2</title></head>
+<body>
+<!-- Spring Boot puede mostrar esta plantilla para respuestas HTML con estado 403,
+     por ejemplo al acceder sin el rol necesario o enviar un POST sin CSRF válido. -->
+<header th:replace="~{fragments/navegacion :: barra}"></header>
+<main class="contenedor contenedor-privado"><section class="bienvenida">
+	<h1>403 — Acceso denegado</h1>
+	<p class="descripcion">No tienes permiso para esta acción o falta un token CSRF válido.</p>
+	<a class="boton boton-principal" th:href="@{/}">Volver al inicio</a>
+</section></main>
+</body>
+</html>

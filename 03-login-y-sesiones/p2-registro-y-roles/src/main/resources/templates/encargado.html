@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}"><title>Zona del encargado — P2</title>
+</head>
+<body>
+<!-- El controlador devuelve esta vista únicamente después de que Spring Security
+     haya autorizado /encargado; la plantilla no es la barrera de seguridad. -->
+<header th:replace="~{fragments/navegacion :: barra}"></header>
+<main class="contenedor contenedor-privado">
+	<section class="bienvenida">
+		<p class="sobrelinea">ACCESO EXCLUSIVO</p>
+		<h1>Zona del encargado</h1>
+		<p class="descripcion">Hola, <span th:text="${nombreVisible}">encargado</span>. Solo el rol ENCARGADO puede acceder a esta ruta.</p>
+	</section>
+</main>
+<footer class="pie">Una práctica para aprender, paso a paso. <span>Spring Boot · P2</span></footer>
+</body>
+</html>

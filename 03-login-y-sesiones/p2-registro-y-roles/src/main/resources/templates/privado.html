@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<title>Zona privada — P2 Registro y roles</title>
+</head>
+<body>
+	<!-- La barra compartida muestra el botón exclusivo solo cuando corresponde. -->
+	<header th:replace="~{fragments/navegacion :: barra}"></header>
+	<main class="contenedor contenedor-privado">
+		<section class="bienvenida">
+			<div class="bienvenida-icono" aria-hidden="true">✓</div>
+			<p class="sobrelinea">SESIÓN ACTIVA · CUENTA PERSISTIDA</p>
+			<h1>Hola, <span class="nombre-visible" th:text="${nombreVisible}">nombre de usuario</span></h1>
+			<p class="descripcion">Tu nombre viene de la cuenta guardada en la base de datos. Spring Security te reconoce mediante tu sesión.</p>
+			<div class="sesion-info"><span class="punto"></span> Autenticación guardada en la sesión HTTP</div>
+			<form th:action="@{/logout}" method="post"><button class="boton boton-principal" type="submit">Cerrar sesión <span aria-hidden="true">→</span></button></form>
+		</section>
+	</main>
+	<footer class="pie">Una práctica para aprender, paso a paso. <span>Spring Boot · P2</span></footer>
+</body>
+</html>
