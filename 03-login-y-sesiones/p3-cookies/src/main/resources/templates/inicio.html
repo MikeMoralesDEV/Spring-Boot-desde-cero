@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/estilos.css}">
+	<title>P3 — Preferencia en una cookie</title>
+</head>
+<!-- El controlador añade al modelo el valor leído y validado de la cookie. -->
+<body th:classappend="${vista == 'compacta'} ? 'compacta' : 'amplia'">
+<main>
+	<h1>Una preferencia en el navegador</h1>
+	<p>Vista actual: <strong th:text="${vista}">amplia</strong>.</p>
+	<p>Elige la separación de las tarjetas. La preferencia se guardará durante siete días.</p>
+
+	<!-- th:action añade el token CSRF al POST. El servidor responde con Set-Cookie
+	     y redirige aquí; en el GET siguiente el navegador envía la cookie. -->
+	<form th:action="@{/preferencia}" method="post">
+		<label for="vista">Separación</label>
+		<select id="vista" name="vista">
+			<option value="amplia" th:selected="${vista == 'amplia'}">Amplia</option>
+			<option value="compacta" th:selected="${vista == 'compacta'}">Compacta</option>
+		</select>
+		<button type="submit">Guardar preferencia</button>
+	</form>
+	<section class="tarjetas" aria-label="Ejemplo de presentación">
+		<article>Primera tarjeta</article>
+		<article>Segunda tarjeta</article>
+		<article>Tercera tarjeta</article>
+	</section>
+	<p>La cookie es una preferencia, no una identidad ni una contraseña.</p>
+</main>
+</body>
+</html>

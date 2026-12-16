@@ -1,0 +1,8 @@
+body { margin: 0; font-family: sans-serif; color: #202b35; background: #f4f8f7; }
+main { max-width: 46rem; margin: 2rem auto; padding: 1rem; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+select, button { font: inherit; padding: .5rem; }
+.tarjetas { display: grid; gap: .75rem; margin: 1.5rem 0; }
+.tarjetas article { background: white; border: 1px solid #c8dcd7; border-radius: .5rem; }
+.amplia .tarjetas article { padding: 2rem; }
+.compacta .tarjetas article { padding: .5rem; }
