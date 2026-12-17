@@ -8,8 +8,8 @@ ser una aplicación independiente o un módulo de tu proyecto. El objetivo es
 que sus usuarios puedan registrarse e iniciar sesión, y que las páginas
 privadas estén protegidas según sus roles.
 
-Usa **formularios Thymeleaf y sesión HTTP**, como en P0–P2. No se pide una API
-REST ni JWT. Antes de empezar la parte de cookies, sigue el
+Usa **formularios Thymeleaf y sesión HTTP**, como en P0–P2. Antes de empezar
+la parte de cookies, sigue el
 [ejemplo guiado de cookies](../p3-cookies/README.md).
 
 ## Requisitos
@@ -101,8 +101,3 @@ comprobado en la entrega.
 | **d)** Se han identificado y caracterizado los mecanismos disponibles para la autentificación de usuarios. | Explicación del login con formulario: comprobación de credenciales mediante Spring Security y BCrypt, y mantenimiento de la autenticación en la sesión HTTP. |
 | **e)** Se han escrito aplicaciones que integren mecanismos de autentificación de usuarios. | Registro y login funcionales con usuarios persistidos y contraseñas protegidas; al menos tres roles, rutas y vistas protegidas, acceso denegado, logout y CSRF. |
 | **f)** Se han utilizado herramientas y entornos para facilitar la programación, prueba y depuración del código. | README y *checklists* con comprobaciones reales; uso del IDE y depurador, consola SQL y DevTools para inspeccionar formulario, sesión, cookie, roles y respuestas HTTP. |
-
-La prueba en papel sobre `SecurityFilterChain` se realizará aparte: permite
-aportar evidencia conceptual sobre la configuración y el flujo de
-autenticación para **d)**, pero no sustituye la demostración práctica de los
-criterios **b), c), e) y f)**.
