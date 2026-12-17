@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Libro</title></head>
+<body>
+<h1>Libro</h1>
+<form th:action="@{${accion}}" th:object="${libroFormulario}" method="post">
+    <p><label for="titulo">Título</label>
+        <input id="titulo" th:field="*{titulo}" maxlength="100" required>
+        <span th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></span></p>
+    <p><label for="autor">Autor</label>
+        <input id="autor" th:field="*{autor}" maxlength="100" required>
+        <span th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></span></p>
+    <button type="submit">Guardar</button>
+</form>
+<p><a th:href="@{/libros}">Volver al listado</a></p>
+</body>
+</html>

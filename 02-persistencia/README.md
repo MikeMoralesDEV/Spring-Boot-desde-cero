@@ -9,7 +9,7 @@ Esta fase parte de lo que ya se ha trabajado en `01-no-persistencia-ssr` y de lo
 3. **Primera aplicación de persistencia** — conectar Spring Boot a MariaDB e integrar modelo, repositorio, servicio, controlador y vista en un caso completo, sin relaciones entre entidades. Material: [DriversBD](p3-SpringDataJPA/DriversBD.md). Proyecto: [Spring Data JPA](p3-SpringDataJPA/README.md).
 4. **Relaciones entre entidades** — ampliar el mapeo ORM con relaciones uno-a-muchos, uno-a-uno, muchos-a-muchos y entidades intermedias. Ejemplo: [P4 Relaciones](p4-Relaciones/README.md).
 5. **CRUD completo y consultas** — completar el alta, edición y borrado relacional, añadir búsqueda combinada, paginación y ordenación con `Pageable`, proyección a DTO y manejo global de excepciones. Proyecto: [P5 CRUD, Consultas y Paginación](p5-CRUD-Consultas-y-Paginacion/README.md).
-6. **Ampliaciones** — pruebas de persistencia, rendimiento y diagnóstico. Guías: [Pruebas con JUnit y JPA](p99-Ampliacion/Pruebas/README.md) y [Rendimiento y diagnóstico](p99-Ampliacion/Rendimiento-y-Diagnostico/README.md). El material sobre evolución del esquema está en [04-produccion](../04-produccion/Evolucion-esquema.md).
+6. **Ampliaciones** — pruebas de persistencia, rendimiento y diagnóstico. Guías: [Pruebas con JUnit y JPA](p99-Ampliacion/Pruebas/README.md) y [Rendimiento y diagnóstico](p99-Ampliacion/Rendimiento-y-Diagnostico/README.md). El material sobre evolución del esquema está en [05-produccion](../05-produccion/Evolucion-esquema.md).
 
 El orden es una propuesta de organización, no un enunciado cerrado. En especial, “modelo” puede referirse al modelo del dominio, a una entidad persistente, al DTO de entrada o al `Model` MVC: las guías distinguen estos términos para evitar que se mezclen.
 
