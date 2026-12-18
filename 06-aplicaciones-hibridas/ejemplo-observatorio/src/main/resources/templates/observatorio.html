@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Observatorio de proyectos</title>
+    <style>
+        /* Estilos locales mínimos para que el ejemplo no dependa de otro framework visual. */
+        body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #202b3c; }
+        header, section { margin-bottom: 2rem; }
+        .aviso { padding: .8rem 1rem; border-radius: .4rem; background: #e9f5ee; }
+        .error { background: #fff0ef; }
+        button { padding: .65rem 1rem; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { padding: .65rem; border-bottom: 1px solid #d8dee8; text-align: left; }
+        th { background: #f3f5f8; }
+        .grafica { max-width: 760px; min-height: 260px; }
+        .nota { color: #536174; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Observatorio de proyectos</h1>
+    <p>
+        Integra metadatos públicos de GitHub, los conserva en MariaDB y calcula
+        indicadores por lenguaje principal.
+    </p>
+
+    <!-- POST hace explícita la acción que contacta con el servicio externo y actualiza datos. -->
+    <form method="post" th:action="@{/sincronizar}">
+        <button type="submit">Actualizar datos desde GitHub</button>
+    </form>
+
+    <!-- Los mensajes flash sobreviven a la redirección y comunican éxito o fallo al usuario. -->
+    <p class="aviso" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p class="aviso error" th:if="${error}" th:text="${error}"></p>
+</header>
+
+<main>
+    <section>
+        <h2>Indicadores por lenguaje</h2>
+        <p class="nota">
+            Las métricas se calculan con los registros guardados localmente; no se
+            consulta GitHub al cargar esta página.
+        </p>
+
+        <div class="grafica" th:if="${!#lists.isEmpty(resumen)}">
+            <!-- Chart.js es una librería externa reutilizada para visualizar los agregados. -->
+            <canvas id="grafica-estrellas" aria-label="Estrellas acumuladas por lenguaje"></canvas>
+        </div>
+        <p th:if="${#lists.isEmpty(resumen)}">
+            Todavía no hay datos. Pulsa «Actualizar datos desde GitHub» para importar los repositorios.
+        </p>
+
+        <!-- La tabla mantiene los valores legibles incluso si la librería gráfica no carga. -->
+        <table th:if="${!#lists.isEmpty(resumen)}">
+            <thead>
+            <tr>
+                <th>Lenguaje</th>
+                <th>Proyectos</th>
+                <th>Estrellas acumuladas</th>
+                <th>Forks acumulados</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fila : ${resumen}">
+                <td th:text="${fila.lenguaje}"></td>
+                <td th:text="${fila.cantidad}"></td>
+                <td th:text="${fila.estrellas}"></td>
+                <td th:text="${fila.bifurcaciones}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Repositorios guardados</h2>
+        <p class="nota">
+            Esta tabla se genera en el servidor con Thymeleaf a partir de MariaDB.
+            La información queda disponible aunque GitHub esté temporalmente fuera de línea.
+        </p>
+        <table>
+            <thead>
+            <tr>
+                <th>Proyecto</th>
+                <th>Lenguaje</th>
+                <th>Estrellas</th>
+                <th>Forks</th>
+                <th>Descripción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="proyecto : ${proyectos}">
+                <td><a th:href="${proyecto.url}" th:text="${proyecto.nombreCompleto}" target="_blank" rel="noopener noreferrer"></a></td>
+                <td th:text="${proyecto.lenguaje != null ? proyecto.lenguaje : 'Sin especificar'}"></td>
+                <td th:text="${proyecto.estrellas}"></td>
+                <td th:text="${proyecto.bifurcaciones}"></td>
+                <td th:text="${proyecto.descripcion != null ? proyecto.descripcion : 'Sin descripción'}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(proyectos)}">
+                <td colspan="5">No hay repositorios guardados todavía.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<!-- El CDN evita añadir un segundo empaquetado a la aplicación; la tabla anterior sirve de alternativa. -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script th:if="${!#lists.isEmpty(resumen)}" th:inline="javascript">
+    // Thymeleaf convierte estas listas Java en arreglos JavaScript con valores escapados.
+    const etiquetas = /*[[${etiquetas}]]*/ [];
+    const estrellas = /*[[${estrellas}]]*/ [];
+    const lienzo = document.getElementById("grafica-estrellas");
+
+    // La comprobación permite que la tabla siga funcionando si el CDN no está disponible.
+    if (window.Chart && lienzo) {
+        new Chart(lienzo, {
+            type: "bar",
+            data: {
+                labels: etiquetas,
+                datasets: [{
+                    label: "Estrellas acumuladas",
+                    data: estrellas,
+                    backgroundColor: "#4f75c2"
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+</script>
+</body>
+</html>

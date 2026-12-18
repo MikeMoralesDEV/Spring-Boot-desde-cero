@@ -11,6 +11,7 @@ Repositorio de prácticas progresivas con Spring Boot, Spring MVC, Thymeleaf y s
 | `03-login-y-sesiones` | Autenticación, login y gestión de sesiones. | P0–P2, ejemplo de cookies y práctica P3 disponibles |
 | `04-API Rest` | Servicios web y API REST con Spring Boot. | P1–P4 y prácticas |
 | `05-produccion` | Evolución del esquema y puesta en producción de aplicaciones Spring Boot. | Material teórico |
+| `06-aplicaciones-hibridas` | Integración de repositorios de información y librerías de terceros en una aplicación web. | Proyecto de ejemplo |
 
 Los enunciados y criterios de entrega de P2–P6 están en `01-no-persistencia-ssr`.
 
@@ -27,4 +28,4 @@ Para ejecutar las pruebas de esa práctica, desde su directorio:
 .\mvnw.cmd test
 ```
 
-Las prácticas de las fases 2, 3 y 4 se mantienen como proyectos independientes. La fase 3 comienza con [P0: Login básico](03-login-y-sesiones/p0-login-basico/README.md) y la fase 4 con [P1: Primera API REST](04-API%20Rest/p1-primera-api/README.md).
+Las prácticas de las fases 2, 3 y 4 se mantienen como proyectos independientes. La fase 3 comienza con [P0: Login básico](03-login-y-sesiones/p0-login-basico/README.md), la fase 4 con [P1: Primera API REST](04-API%20Rest/p1-primera-api/README.md) y la fase 6 con el [ejemplo de integración híbrida](06-aplicaciones-hibridas/README.md).
